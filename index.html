@@ -4,7 +4,7 @@
 <meta name="description" content="2027 금성교회 시온찬양대 홈페이지. 이번 주일 기도와 찬양곡, 배치도, 기도 담당표, 찬양곡 목록.">
 <!-- 도메인을 바꾸면 아래 두 줄의 주소도 바꿔 주세요 -->
 <meta property="og:url" content="https://zion-choir-tau.vercel.app/">
-<meta property="og:image" content="https://zion-choir-tau.vercel.app/img/thumb.jpg">
+<meta property="og:image" content="https://zion-choir-tau.vercel.app/img/thumb-2027.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 시온찬양대">
 <meta property="og:description" content="금성교회 시온찬양대 · 이번 주일 기도와 찬양곡, 배치도, 기도표, 갤러리">
@@ -45,7 +45,7 @@ h2{font:600 clamp(30px,3.6vw,42px)/1.15 Hahmlet,"Nanum Myeongjo",serif;margin-to
 </style>
 <header class="top" id="top"><a class="logo" href="#home">시온찬양대<small>금성교회</small></a>
 <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">MENU</button>
-<nav class="menu" id="menu" aria-label="메뉴"><a href="#about">ABOUT US</a><a href="#notice">NOTICE</a><a href="#members">MEMBERS</a><a href="#gallery">GALLERY</a><a href="#music">MUSIC</a></nav></header>
+<nav class="menu" id="menu" aria-label="메뉴"><a href="#about">ABOUT US</a><a href="#notice">NOTICE</a><a href="#members">MEMBERS</a><a href="#numbers">PART</a><a href="#gallery">GALLERY</a><a href="#music">MUSIC</a></nav></header>
 <section class="hero" id="home" aria-label="2027 시온찬양대 대문 사진"><div class="soft"></div><div class="in"><h1>2027 시온찬양대</h1>
 <p>새 노래로 여호와께 노래하라 온 땅이여 여호와께 노래할지어다<small>시편 96편 1절</small></p></div></section>
 
@@ -97,6 +97,16 @@ h2{font:600 clamp(30px,3.6vw,42px)/1.15 Hahmlet,"Nanum Myeongjo",serif;margin-to
 <div class="tools"><div class="seg" id="view"><button data-v="seat" aria-pressed="true">배치도</button><button data-v="part" aria-pressed="false">파트별</button></div>
 <div class="seg" id="filt"></div></div></div>
 <div class="scroll" id="seatbox"><div class="stage" id="stage"></div></div><div id="parts" hidden></div></section>
+<style>
+#numbers{background:var(--bg)}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(14px,2.4vw,32px)}
+.nums h3{font:600 19px Hahmlet,serif;padding:9px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:baseline}.nums h3 small{font:400 14px "IBM Plex Sans KR",sans-serif}
+.nums ol{list-style:none;margin:8px 0 0;padding:0}.nums li{display:grid;grid-template-columns:3.4em 1fr;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line);font-size:17px}
+.nums li b{font:600 16px "IBM Plex Sans KR",sans-serif;text-align:center;border-radius:6px;padding:2px 0;font-variant-numeric:tabular-nums}.nums li.mine{outline:3px solid var(--gr2);outline-offset:-2px;border-radius:6px;font-weight:600}
+.lead3{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;color:var(--soft);font-size:15px}.lead3 b{color:var(--ink);font-weight:600;margin-left:6px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="numbers"><div class="head"><div><p class="en">Part number</p><h2>파트 번호표</h2><p class="note">파트마다 번호 순서대로 정리했습니다. 위에서 내 이름을 고르면 표시됩니다.</p></div></div>
+<div class="nums" id="nums"></div><div class="lead3" id="lead3"></div></section>
 
 <style>
 #gallery{background:var(--wood)}
@@ -114,12 +124,23 @@ h2{font:600 clamp(30px,3.6vw,42px)/1.15 Hahmlet,"Nanum Myeongjo",serif;margin-to
 
 <style>
 #q{min-height:46px;width:min(100%,280px);padding:0 16px;border:1px solid var(--soft);border-radius:999px;background:var(--bg);font-size:17px}
-.songs{columns:2;column-gap:clamp(24px,5vw,72px);list-style:none;margin:0;padding:0}.songs li{break-inside:avoid;display:grid;grid-template-columns:7.2em 1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:52px}.songs time{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}.songs b{font-weight:600}.songs a{padding:11px 0 11px 10px;font-size:15px;color:var(--red2);text-underline-offset:3px}
-@media(max-width:760px){.songs{columns:1}.songs li{grid-template-columns:5.4em 1fr auto}.songs time{font-size:14px}}
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.yrs button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:15px}.yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bandnote{font-size:15px;color:var(--soft);margin:0 0 20px;padding:10px 14px;border-left:3px solid var(--gr2);background:var(--wood);border-radius:0 8px 8px 0}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}.up li{background:var(--brown);color:#fff;border-radius:14px;padding:16px 18px}.up time{font-size:14px;color:#e3d4c3}.up b{display:block;font:600 22px/1.3 Hahmlet,serif;margin-top:4px}.up small{display:block;color:#ffd9a8;font-size:14px;margin-top:4px}
+.songs{columns:2;column-gap:clamp(24px,5vw,64px);list-style:none;margin:0;padding:0}.songs>li{break-inside:avoid;display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;min-height:56px}
+.songs time{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}.songs b{font-weight:600}.songs .sl{margin:4px 0 0;padding:0 0 0 1.1em;font-size:15px;color:var(--soft)}
+.songs a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;text-decoration:none;white-space:nowrap;color:var(--gr2)}.songs a:hover{border-color:var(--gr2)}
+.songs>li.cant{background:light-dark(#f7e6e3,#3a2220);border:0;border-radius:12px;padding:12px 12px;margin:6px 0}.kind{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.empty{color:var(--soft);padding:20px 0}
+@media(max-width:760px){.songs{columns:1}.songs>li{grid-template-columns:5.6em minmax(0,1fr)}.songs>li a{grid-column:2;justify-self:start}.songs time{font-size:14px}}
 .bless{margin-top:56px;padding-top:30px;border-top:2px solid var(--ink)}.bless ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.bless li{background:var(--wood);border-radius:12px;padding:16px;font:600 21px Hahmlet,serif}.bless small{display:block;font:400 15px "IBM Plex Sans KR",sans-serif;color:var(--soft)}
 footer{background:var(--brown);color:#e3d4c3;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:32px!important}footer b{font:600 19px Hahmlet,serif;color:#fff}
 </style>
-<section class="band" id="music"><div class="head"><div><p class="en">Music</p><h2>찬양곡</h2><p class="note" id="snote"></p></div><input id="q" type="search" placeholder="곡 이름 찾기" aria-label="곡 이름 찾기"></div><ul class="songs" id="list"></ul>
+<section class="band" id="music"><div class="head"><div><p class="en">Music</p><h2>찬양곡</h2><p class="note" id="snote"></p></div><input id="q" type="search" placeholder="곡 이름 찾기" aria-label="곡 이름 찾기"></div>
+<ul class="up" id="up"></ul>
+<div class="yrs" id="yrs" role="group" aria-label="연도"></div>
+<p class="bandnote">밴드 게시글을 보려면 로그인과 밴드 멤버 자격이 필요합니다</p>
+<ul class="songs" id="list"></ul>
 <div class="bless"><p class="en">Benediction</p><h2>축도송</h2><ul id="bl"></ul></div></section>
 <footer class="band"><b>금성교회 시온찬양대</b><span>매 주일 오전 9시 30분 연습 · ⓒ 2027 시온찬양대</span></footer>
 
@@ -127,14 +148,238 @@ footer{background:var(--brown);color:#e3d4c3;font-size:15px;display:flex;flex-wr
 /* ===== 내용: 이 부분만 고치면 화면 전체가 바뀝니다 ===== */
 const PEOPLE={C:'신은정',P:'이두리',S1:'이희경',S2:'최현미',S3:'성지연',S4:'김은지',S5:'김휘서',S6:'유효정',S7:'이숙희',S8:'차미경',S9:'이명숙',S10:'윤애경',S11:'이혜승',S12:'김소희',S14:'윤순덕',S15:'이은경',S16:'원현주',S17:'황예음',S18:'김현숙A',S19:'소미',A1:'이인자',A2:'전송이',A3:'황선희',A4:'강진숙',A5:'임선화',A6:'이춘옥',A7:'김경현',A8:'문경화',A9:'김현숙B',T1:'황민준',T2:'소진',T3:'윤승호',T4:'곽명찬',T5:'이동균',T6:'황우석',T7:'백규현',T8:'김재선',T9:'전구팔',B1:'이해홍',B2:'김반석',B3:'황우일',B4:'이영훈',B5:'김응철',B6:'황도연',B7:'김용',B8:'차문호',B9:'이병형',B10:'강정호'};
 // 배치도: 뒷줄부터 앞줄 순서, '|'는 빈 공간
-const ROWS=['황민준 이동균 곽명찬 소진 | 김응철 황도연 차문호 강정호 황우일','김은지 김현숙A 이은경 전구팔 김재선 황우석 백규현 윤승호 이병형 이해홍 김반석 이영훈 김용','원현주 황예음 김소희 김휘서 이숙희 유효정 차미경 강진숙 임선화 문경화 김경현','최현미 성지연 소미 윤순덕 이명숙 이희경 이혜승 윤애경 이인자 황선희 이춘옥 김현숙B 전송이'];
+const ROWS=['황우석 이동균 곽명찬 황민준 소진 | 김응철 황도연 차문호 강정호 황우일','김현숙A 이은경 전구팔 김재선 백규현 윤승호 이병형 이해홍 김반석 이영훈 김용','원현주 황예음 김은지 김소희 김휘서 이숙희 유효정 차미경 강진숙 임선화 문경화 김경현','성지연 이명숙 이희경 윤순덕 이혜승 윤애경 이인자 황선희 이춘옥 김현숙B 전송이'];
 // 기도 담당: 그 해 첫 주일부터 한 주에 한 명
 const PRAYER={2026:'전구팔 김반석 성지연 황선희 윤승호 조은숙 강진숙 곽명찬 황도연 임선화 이동균 유효정 이숙희 김경현 황우석 이명숙 이혜승 윤애경 백규현 김소희 김현숙B 김재선 윤순덕 이은경 문경화 원현주 차미경 차문호 김현숙A 이병형 강정호 황우일 이인자 최환영 이해홍 이희경 전송이 소진 전구팔 김반석 성지연 황선희 윤승호 조은숙 강진숙 곽명찬 황도연 임선화 이동균 유효정 김경현 황우석',
-2027:'김현숙B 윤애경 이병형 이혜승 차문호 전송이 이명숙 김반석 이춘옥 윤승호 이은경 소진 김현숙A 황우석 최현미 임선화 이해홍 이숙희 강정호 문경화 김응철 김소희 황선희 곽명찬 김경현 황도연 강진숙 전구팔 차미경 김재선 원현주 윤순덕 이동균 이희경 이영훈 성지연 황우일 이인자 유효정 백규현 김현숙B 윤애경 이병형 이혜승 차문호 전송이 이명숙 김반석 이춘옥 윤승호 이은경 소진'};
+2027:'김현숙B 윤애경 이병형 이혜승 차문호 이명숙 김반석 이춘옥 윤승호 이은경 소진 김현숙A 황우석 임선화 이해홍 이숙희 강정호 문경화 김응철 김소희 황선희 곽명찬 김경현 황도연 강진숙 전구팔 차미경 김재선 원현주 윤순덕 이동균 이희경 이영훈 성지연 황우일 이인자 유효정 백규현 전송이 윤애경 이병형 이혜승 차문호 이명숙 김반석 이춘옥 윤승호 이은경 소진 김현숙A 황우석 임선화'};
 const DRAFT=[]; // 초안인 해는 [2027]처럼 넣기
 const FEAST={'2027-02-07':'설날','2027-03-21':'종려주일','2027-03-28':'부활주일','2027-05-16':'성령강림주일','2027-07-04':'맥추감사주일','2027-11-21':'추수감사주일','2027-11-28':'대림절 시작'};
-// [날짜, 곡 이름, 영상 주소(있으면)]
-const SONGS=[['2026-01-11','창조의 하나님'],['2026-01-04','길을 만드시는 분'],['2025-12-31','사랑의 종소리'],['2025-12-28','주의 은혜라'],['2025-12-25','성탄 칸타타'],['2025-12-21','성탄성가3'],['2025-12-14','주의 오심을 예비하라'],['2025-12-07','사랑의 주님'],['2025-11-30','그 사랑 얼마나'],['2025-11-23','이제 내가 살아도'],['2025-11-16','당신은 특별한 사람'],['2025-11-09','와서 들으라'],['2025-11-02','누군가 기도하네'],['2025-10-26','지금은 엘리야 때처럼'],['2025-10-12','이제야 보이네'],['2025-09-28','주를 앙모하는 자'],['2025-09-21','주님의 능력으로'],['2025-09-14','은혜 아니면'],['2025-09-07','참 아름다워라'],['2025-08-31','우물가의 여인처럼'],['2025-08-24','더 사랑합니다'],['2025-08-17','은혜의 주'],['2025-08-10','축복하노라'],['2025-07-27','나의 힘과 능력이 아닌'],['2025-07-20','나는 예배자 입니다']];
+// 찬양곡: 한 줄에 하나씩 '날짜 | 곡명 | 밴드 게시글 링크'. 곡이 여러 개면 ' / '로 구분. 앞으로 부를 곡은 링크를 비워 둡니다.
+const SONGLIST=`
+2027-01-03 | 높은 곳에 영광을 |
+2026-12-31 | 주의 은혜라 (송구영신예배) |
+2026-01-04 | 길을 만드시는 분 | https://band.us/band/73565247/post/358
+2026-01-11 | 창조의 하나님 | https://band.us/band/73565247/post/359
+2026-01-18 | 예수를 나의 구주 삼고 | https://band.us/band/73565247/post/360
+2026-01-25 | 주께 경배하라 외쳐 찬양하라 | https://band.us/band/73565247/post/361
+2026-02-01 | 내게 강 같은 평화 | https://band.us/band/73565247/post/362
+2026-02-08 | 옷자락에서 전해지는 사랑 | https://band.us/band/73565247/post/363
+2026-02-15 | 저 높은 곳을 향하여 | https://band.us/band/73565247/post/365
+2026-02-22 | 그 이름 | https://band.us/band/73565247/post/364
+2026-03-01 | 그 사랑 | https://band.us/band/73565247/post/366
+2026-03-08 | 날 위하여 십자가의 | https://band.us/band/73565247/post/367
+2026-03-15 | 하나님의 사랑 주님의 눈물 | https://band.us/band/73565247/post/368
+2026-03-22 | 하나님의 부르심 | https://band.us/band/73565247/post/369
+2026-03-29 | 왕을 보라 | https://band.us/band/73565247/post/370
+2026-04-05 | 부활절 찬양: 나는 빛과 생명, 사랑이라 / 그가 채찍에 맞음으로 / 주님께 영광 / 나팔 소리로 | https://band.us/band/73565247/post/372
+2026-04-12 | 낮은 자의 하나님 | https://band.us/band/73565247/post/374
+2026-04-26 | 주는 포도나무 | https://band.us/band/73565247/post/376
+2026-05-03 | 어린이의 마음 | https://band.us/band/73565247/post/377
+2026-05-10 | 어머니의 넓은 사랑 | https://band.us/band/73565247/post/378
+2026-05-17 | 주 안에서 살게 하소서 | https://band.us/band/73565247/post/379
+2026-05-24 | 이 기쁜 소식을 | https://band.us/band/73565247/post/380
+2026-05-31 | 온 천하 만민 우러러 | https://band.us/band/73565247/post/381
+2026-06-07 | 감사할 이유 | https://band.us/band/73565247/post/382
+2026-06-21 | 이 땅을 주여 고쳐 주소서 | https://band.us/band/73565247/post/383
+2026-06-28 | 그 큰일을 행하신 주께 영광 | https://band.us/band/73565247/post/384
+2026-07-05 | 감사하리 송축하리 | https://band.us/band/73565247/post/385
+2026-07-12 | 오 놀라운 구세주 | https://band.us/band/73565247/post/386
+2026-07-19 | 주의 영광을 찬양하라 | https://band.us/band/73565247/post/387
+2026-07-26 | 주님만이 나의 전부입니다 | https://band.us/band/73565247/post/388
+2026-08-02 | 사랑 | https://band.us/band/73565247/post/389
+2026-08-16 | 나는 믿네 | https://band.us/band/73565247/post/390
+2026-08-23 | 하나님의 부르심 | https://band.us/band/73565247/post/391
+2026-08-30 | 내 영혼에 햇빛 비치니 | https://band.us/band/73565247/post/392
+2026-09-06 | 나는 비록 약하나 / 저 장미꽃 위에 이슬 | https://band.us/band/73565247/post/393
+2026-09-20 | 축복하노라 | https://band.us/band/73565247/post/395
+2026-09-27 | 이제야 보이네 | https://band.us/band/73565247/post/397
+2026-10-04 | 그의 빛 안에 살면 | https://band.us/band/73565247/post/398
+2026-10-11 | 곤한 내 영혼 편히 쉴 곳과 | https://band.us/band/73565247/post/399
+2026-10-18 | 감사 찬양 | https://band.us/band/73565247/post/400
+2026-10-25 | 주 반석이시니 | https://band.us/band/73565247/post/401
+2026-11-01 | 나의 입술의 모든 말과 | https://band.us/band/73565247/post/402
+2026-11-08 | 참 소망 넘치게 하시네 | https://band.us/band/73565247/post/404
+2026-11-15 | 여전히 | https://band.us/band/73565247/post/405
+2026-11-22 | 주는 포도나무 | https://band.us/band/73565247/post/406
+2026-11-29 | 십자가의 길 순교자의 삶 | https://band.us/band/73565247/post/407
+2026-12-06 | 은혜로만 들어가네 | https://band.us/band/73565247/post/409
+2026-12-13 | 임마누엘 | https://band.us/band/73565247/post/410
+2026-12-20 | 주의 오심을 예비하라 | https://band.us/band/73565247/post/411
+2026-12-25 | 성탄절 칸타타 ‘크리스마스 이야기’: 그 이름 예수 / 주의 영광 / 아기 예수 나셨네 / 고요하고 거룩한 밤 / 그 아기는 누구일까. 확인된 곡 일부 | https://band.us/band/73565247/post/412
+2026-12-27 | 하나님의 부르심 | https://band.us/band/73565247/post/413
+2025-01-05 | 은혜 아니면 | https://band.us/band/73565247/post/307
+2025-01-12 | 길 되신 주님 | https://band.us/band/73565247/post/308
+2025-01-19 | 하나님 하나님 (하나님의 다섯 이름) | https://band.us/band/73565247/post/309
+2025-01-26 | 전능하신 하나님 | https://band.us/band/73565247/post/310
+2025-02-09 | 내 영혼에 햇빛 비치니 | https://band.us/band/73565247/post/311
+2025-02-16 | 찬양 받기 합당하신 주 | https://band.us/band/73565247/post/312
+2025-02-23 | 하나님께서 사랑하셨다 | https://band.us/band/73565247/post/313
+2025-03-02 | 길을 만드시는 분 | https://band.us/band/73565247/post/314
+2025-03-09 | 사랑으로 오신 주님 | https://band.us/band/73565247/post/315
+2025-03-16 | 늘 평안하리라 | https://band.us/band/73565247/post/316
+2025-03-23 | 사랑 | https://band.us/band/73565247/post/317
+2025-03-30 | 그 사랑 | https://band.us/band/73565247/post/318
+2025-04-06 | 천 번을 불러도 | https://band.us/band/73565247/post/319
+2025-04-13 | 종려나무 | https://band.us/band/73565247/post/320
+2025-04-20 | 부활절 칸타타 ‘예수’: 나를 버리리라 / 예수 나를 위하여 / 엘리 엘리 라마 사박다니 / 부활의 새벽 / 예수(Finale) | https://band.us/band/73565247/post/321
+2025-04-27 | 내 증인이 되리라 | https://band.us/band/73565247/post/322
+2025-05-04 | 날 사랑하시는 예수님 | https://band.us/band/73565247/post/323
+2025-05-11 | 어버이의 사랑 | https://band.us/band/73565247/post/324
+2025-05-18 | 너희는 주의 사랑 | https://band.us/band/73565247/post/325
+2025-05-25 | 눈을 주님께 돌려 | https://band.us/band/73565247/post/326
+2025-06-01 | 곤한 내 영혼 편히 쉴 곳과 | https://band.us/band/73565247/post/327
+2025-06-08 | 불 같은 성령 | https://band.us/band/73565247/post/328
+2025-06-15 | 하나님의 인도하심 | https://band.us/band/73565247/post/329
+2025-06-22 | 내 주님과 같은 친구 없네 | https://band.us/band/73565247/post/330
+2025-06-29 | 놀라운 주의 섭리 | https://band.us/band/73565247/post/331
+2025-07-06 | 맥추감사절 찬양 (게시글 제목) | https://band.us/band/73565247/post/333
+2025-07-13 | 그의 빛 안에 살면 | https://band.us/band/73565247/post/334
+2025-07-20 | 나는 예배자입니다 | https://band.us/band/73565247/post/336
+2025-07-27 | 나의 힘과 능력이 아닌 | https://band.us/band/73565247/post/337
+2025-08-10 | 축복하노라 | https://band.us/band/73565247/post/338
+2025-08-17 | 은혜의 주 | https://band.us/band/73565247/post/339
+2025-08-24 | 더 사랑합니다 | https://band.us/band/73565247/post/340
+2025-08-31 | 우물가의 여인처럼 | https://band.us/band/73565247/post/341
+2025-09-07 | 참 아름다워라 | https://band.us/band/73565247/post/342
+2025-09-21 | 주님의 능력으로 | https://band.us/band/73565247/post/344
+2025-09-28 | 주를 앙모하는 자 | https://band.us/band/73565247/post/345
+2025-10-12 | 이제야 보이네 | https://band.us/band/73565247/post/346
+2025-10-26 | 지금은 엘리야 때처럼 | https://band.us/band/73565247/post/347
+2025-11-02 | 누군가 기도하네 | https://band.us/band/73565247/post/348
+2025-11-09 | 와서 들으라 | https://band.us/band/73565247/post/349
+2025-11-16 | 당신은 특별한 사람 | https://band.us/band/73565247/post/350
+2025-11-23 | 이제 내가 살아도 | https://band.us/band/73565247/post/351
+2025-11-30 | 그 사랑 얼마나 | https://band.us/band/73565247/post/352
+2025-12-07 | 사랑의 주님 | https://band.us/band/73565247/post/353
+2025-12-14 | 주의 오심을 예비하라 | https://band.us/band/73565247/post/354
+2025-12-28 | 주의 은혜라 | https://band.us/band/73565247/post/356
+2024-01-07 | 너희는 주의 사랑 | https://band.us/band/73565247/post/252
+2024-01-14 | 찬양 받기 합당하신 주 | https://band.us/band/73565247/post/253
+2024-01-21 | 오직 주님만이 하나님 | https://band.us/band/73565247/post/254
+2024-01-28 | 아무도 원하지 않는 선물 | https://band.us/band/73565247/post/255
+2024-02-04 | 주의 은혜라 | https://band.us/band/73565247/post/256
+2024-02-11 | 와서 들으라 | https://band.us/band/73565247/post/257
+2024-02-18 | 은혜 | https://band.us/band/73565247/post/258
+2024-02-25 | 믿음의 고백 | https://band.us/band/73565247/post/259
+2024-03-03 | 은혜의 주 | https://band.us/band/73565247/post/260
+2024-03-10 | 오 놀라운 구세주 | https://band.us/band/73565247/post/261
+2024-03-17 | 사랑 | https://band.us/band/73565247/post/262
+2024-03-24 | 호산나 주 찬양 | https://band.us/band/73565247/post/263
+2024-03-31 | 부활절 칸타타 ‘기적’: 기적 / 사랑 때문에 / 겟세마네 / 십자가 / 부활 그 기적 | https://band.us/band/73565247/post/264
+2024-04-07 | 오 기쁜 날 | https://band.us/band/73565247/post/265
+2024-04-14 | 그의 빛 안에 살면 | https://band.us/band/73565247/post/266
+2024-04-21 | 나 | https://band.us/band/73565247/post/267
+2024-04-28 | 태산을 넘어 | https://band.us/band/73565247/post/268
+2024-05-05 | 하나님 나라 | https://band.us/band/73565247/post/269
+2024-05-12 | 요게벳의 노래 | https://band.us/band/73565247/post/270
+2024-05-19 | 이 기쁜 소식을 | https://band.us/band/73565247/post/271
+2024-05-26 | 하나님의 인도하심 | https://band.us/band/73565247/post/272
+2024-06-02 | 그 사랑이 그 은혜만이 (예배 영상 녹화 오류로 유튜브 대체 영상 게시) | https://band.us/band/73565247/post/273
+2024-06-09 | 우물가의 여인처럼 | https://band.us/band/73565247/post/274
+2024-06-16 | 내 영혼에 햇빛 비치니 | https://band.us/band/73565247/post/275
+2024-06-23 | 더 사랑합니다 | https://band.us/band/73565247/post/277
+2024-06-30 | 모든 일에 때가 있으니 | https://band.us/band/73565247/post/278
+2024-07-07 | 할렐루야 감사하세 | https://band.us/band/73565247/post/279
+2024-07-14 | 늘 평안하리라 | https://band.us/band/73565247/post/280
+2024-07-21 | 눈을 주님께 돌려 | https://band.us/band/73565247/post/281
+2024-07-28 | 날 사랑하시는 예수님 | https://band.us/band/73565247/post/282
+2024-08-04 | 나는 비록 약하나 / 저 장미꽃 위에 이슬 | https://band.us/band/73565247/post/283
+2024-08-11 | 작은 불꽃 하나가 / 산 위에 올라가서 | https://band.us/band/73565247/post/284
+2024-08-18 | 정결한 맘 주소서 | https://band.us/band/73565247/post/285
+2024-08-25 | 주를 예비하라 | https://band.us/band/73565247/post/286
+2024-09-01 | 우릴 사용하소서 | https://band.us/band/73565247/post/287
+2024-09-08 | 이런 교회 되게 하소서 | https://band.us/band/73565247/post/288
+2024-09-15 | 사랑 | https://band.us/band/73565247/post/289
+2024-09-29 | 날마다 숨쉬는 순간마다 | https://band.us/band/73565247/post/291
+2024-10-06 | 참 아름다워라 | https://band.us/band/73565247/post/293
+2024-10-13 | 주만 바라 볼지라 | https://band.us/band/73565247/post/294
+2024-10-20 | 감사찬송 | https://band.us/band/73565247/post/295
+2024-10-27 | 주를 앙모하는 자 | https://band.us/band/73565247/post/296
+2024-11-03 | 평화의 기도 | https://band.us/band/73565247/post/297
+2024-11-10 | 내가 힘든 삶에 지쳐 | https://band.us/band/73565247/post/298
+2024-11-17 | 날 위하여 십자가의 | https://band.us/band/73565247/post/299
+2024-11-24 | 우리 | https://band.us/band/73565247/post/300
+2024-12-01 | 그 사랑 | https://band.us/band/73565247/post/301
+2024-12-15 | 주 사랑 나의 노래 | https://band.us/band/73565247/post/303
+2024-12-29 | 주의 은혜라 | https://band.us/band/73565247/post/306
+2023-01-01 | 하나님의 전능하심을 찬양 | https://band.us/band/73565247/post/193
+2023-01-15 | 와서 들으라 | https://band.us/band/73565247/post/194
+2023-01-29 | 찬양 받으소서 | https://band.us/band/73565247/post/195
+2023-02-05 | 평화의 기도 | https://band.us/band/73565247/post/197
+2023-02-12 | 나는 믿네 | https://band.us/band/73565247/post/198
+2023-02-19 | 주 사랑 나의 노래 | https://band.us/band/73565247/post/199
+2023-02-26 | 참 아름다워라 | https://band.us/band/73565247/post/200
+2023-03-05 | 그는 하나님이시라 | https://band.us/band/73565247/post/201
+2023-03-12 | 찬양 받기 합당하신 주 | https://band.us/band/73565247/post/202
+2023-03-19 | 사랑으로 오신 주님 | https://band.us/band/73565247/post/203
+2023-03-26 | 보혈을 지나 | https://band.us/band/73565247/post/204
+2023-04-02 | 호산나 주 찬양 | https://band.us/band/73565247/post/205
+2023-04-09 | 부활칸타타 ‘주 사셨다!’: 최후의 만찬 / 겟세마네의 기도 / 체포·재판 / 예수 나를 위하여 / 주 사셨다! | https://band.us/band/73565247/post/207
+2023-04-16 | 나는 비록 약하나 / 저 장미꽃 위에 이슬 | https://band.us/band/73565247/post/208
+2023-04-23 | 정결한 맘 주소서 | https://band.us/band/73565247/post/209
+2023-04-30 | 오 놀라운 구세주 | https://band.us/band/73565247/post/210
+2023-05-07 | 어린이의 마음 | https://band.us/band/73565247/post/211
+2023-05-14 | 어버이 날 (게시글 제목) | https://band.us/band/73565247/post/212
+2023-05-21 | 작은 불꽃 하나가 / 산 위에 올라가서 | https://band.us/band/73565247/post/213
+2023-05-28 | 성령이 오셨네 | https://band.us/band/73565247/post/214
+2023-06-04 | 오직 주님만이 하나님 | https://band.us/band/73565247/post/215
+2023-06-11 | 그 위에 내가 서리라 | https://band.us/band/73565247/post/216
+2023-06-18 | 주의 크신 사랑이 | https://band.us/band/73565247/post/218
+2023-06-25 | 너희는 주의 사랑 | https://band.us/band/73565247/post/219
+2023-07-02 | 맥추감사절 찬양 (게시글 제목) | https://band.us/band/73565247/post/220
+2023-07-09 | 슬픈 마음 있는 사람 | https://band.us/band/73565247/post/221
+2023-07-16 | 주여 지난 밤 내 꿈에 (게시자가 영상 촬영 오류 언급) | https://band.us/band/73565247/post/222
+2023-07-23 | 와서 들으라 | https://band.us/band/73565247/post/223
+2023-07-30 | 내가 힘든 삶에 지쳐 | https://band.us/band/73565247/post/224
+2023-08-06 | 사랑해요 | https://band.us/band/73565247/post/225
+2023-08-13 | 선한목자 | https://band.us/band/73565247/post/226
+2023-08-20 | 눈을 주님께 돌려 | https://band.us/band/73565247/post/227
+2023-08-27 | 우리 보좌 앞에 모였네 | https://band.us/band/73565247/post/228
+2023-09-03 | 선한 목자 되신 우리 주 | https://band.us/band/73565247/post/229
+2023-09-10 | 복음의 등불 되게 하소서 | https://band.us/band/73565247/post/230
+2023-09-17 | 누군가 기도하네 | https://band.us/band/73565247/post/231
+2023-09-24 | 당신은 특별한 사람 | https://band.us/band/73565247/post/232
+2023-10-01 | 내 주님과 같은 친구 없네 | https://band.us/band/73565247/post/233
+2023-10-08 | 아름다운 세상 주신 주께 | https://band.us/band/73565247/post/235
+2023-10-15 | 감사 찬양 | https://band.us/band/73565247/post/236
+2023-10-22 | 있으니 | https://band.us/band/73565247/post/238
+2023-10-29 | 기쁨의 찬양 | https://band.us/band/73565247/post/239
+2023-11-05 | 믿음으로 갑니다 | https://band.us/band/73565247/post/240
+2023-11-12 | 내 영혼에 햇빛 비치니 | https://band.us/band/73565247/post/241
+2023-11-19 | 찬양의 기쁨 | https://band.us/band/73565247/post/242
+2023-11-26 | 우릴 사용하소서 | https://band.us/band/73565247/post/243
+2023-12-03 | 은혜 아니면 | https://band.us/band/73565247/post/244
+2023-12-10 | 임마누엘 | https://band.us/band/73565247/post/245
+2023-12-17 | 주의 오심을 예비하라 | https://band.us/band/73565247/post/247
+2023-12-24 | 아기 예수 나셨네 | https://band.us/band/73565247/post/248
+2023-12-31 | 오 영광의 말씀 | https://band.us/band/73565247/post/250
+2022-09-04 | 주를 찬양하라 | https://band.us/band/73565247/post/175
+2022-09-18 | 시편 23편 | https://band.us/band/73565247/post/176
+2022-09-25 | 우리 보좌 앞에 모였네 | https://band.us/band/73565247/post/177
+2022-10-02 | 그의 빛 안에 살면 | https://band.us/band/73565247/post/179
+2022-10-16 | 감사찬양 | https://band.us/band/73565247/post/180
+2022-10-23 | 저 높은 곳을 향하여 | https://band.us/band/73565247/post/181
+2022-10-30 | 불같은 성령 | https://band.us/band/73565247/post/182
+2022-11-13 | 참된 평화 | https://band.us/band/73565247/post/184
+2022-11-20 | 있으니 | https://band.us/band/73565247/post/185
+2022-11-27 | 하나님께 영광 | https://band.us/band/73565247/post/186
+2022-12-04 | 은혜의 주 | https://band.us/band/73565247/post/188
+2022-12-11 | 주님의 크신 은혜 (본문 연도는 오타로 보이며 게시일은 2022-12-11) | https://band.us/band/73565247/post/189
+2022-12-18 | 예수 사랑 하심은 | https://band.us/band/73565247/post/191
+2022-12-25 | 임마누엘 | https://band.us/band/73565247/post/192
+2019-03-03 | 내 눈을 여소서 | https://band.us/band/73565247/post/54
+2019-04-21 | 부활절 칸타타 (세부 곡명 미확인) | https://band.us/band/73565247/post/76
+2019-04-28 | 부활찬송 | https://band.us/band/73565247/post/80
+2019-10-20 | 기뻐하라 | https://band.us/band/73565247/post/107
+2018-02-18 | 주의 크신 사랑이 | https://band.us/band/73565247/post/119
+2018-04-08 | 주는 왕이시다 | https://band.us/band/73565247/post/124
+2018-05-27 | 주와 함께 걷는 길 | https://band.us/band/73565247/post/95
+2018-12-30 | 오직 너 하나님의 사람아 | https://band.us/band/73565247/post/114
+2017-07-16 | 나를 인도하소서 | https://band.us/band/73565247/post/104
+2017-09-24 | 주를 찬양하라 | https://band.us/band/73565247/post/90
+2016-01-24 | 주를 믿는 자는 | https://band.us/band/73565247/post/41
+2016-09-04 | 여호와 우리 주여 | https://band.us/band/73565247/post/101
+`;
 const TIMES=[['9:30','인사 & 스트레칭'],['9:40','발성연습'],['9:45','연습 시작'],['10:50','본당 이동'],['12:10','차주 곡 연습']];
 // [파트, 음원 주소]
 const BLESS=[['합창',''],['소프라노',''],['알토',''],['테너',''],['베이스','']];
@@ -167,8 +412,13 @@ $('day').insertAdjacentHTML('beforeend',TIMES.map((t,i)=>`<li${i===cur&&mins<780
 
 // 이번 주일
 $('wkdate').innerHTML=kd(SUN)+' 주일<small>'+(left?left+'일 남음':'오늘')+'</small>';
-const pr=duty.find(x=>x.d===SUN),so=SONGS.find(x=>x[0]===SUN),nx=duty.find(x=>x.d>SUN);
-$('duo').innerHTML=`<dl class="duo"><dt>기도</dt><dd>${pr?pr.n:'미정'}${nx?`<small>다음 주 ${nx.n}</small>`:''}</dd></dl><dl class="duo"><dt>찬양곡</dt><dd>${so?so[1]:'미정'}${FEAST[SUN]?`<small>${FEAST[SUN]}</small>`:so?'':'<small>정해지면 여기에 올라옵니다</small>'}</dd></dl>`;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SONGS=SONGLIST.trim().split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).map(([d,t,u=''])=>{
+ const kind=/칸타타|부활절 찬양/.test(t)?(+d.slice(5,7)>=11?'성탄절 칸타타':'부활절 칸타타'):'';
+ const k=t.indexOf(': '),head=k>0?t.slice(0,k):'',body=k>0?t.slice(k+2):t;
+ return{d,t,u:/^https:\/\/band\.us\//.test(u)?u:'',kind,head,list:body.split(' / ').map(x=>x.trim()).filter(Boolean)}}).sort((a,b)=>a.d<b.d?1:-1);
+const pr=duty.find(x=>x.d===SUN),so=SONGS.find(x=>x.d===SUN),nx=duty.find(x=>x.d>SUN),pre=SONGS.filter(x=>x.d>=today&&x.d<SUN).reverse();
+$('duo').innerHTML=`<dl class="duo"><dt>기도</dt><dd>${pr?pr.n:'미정'}${nx?`<small>다음 주 ${nx.n}</small>`:''}</dd></dl><dl class="duo"><dt>찬양곡</dt><dd>${so?esc(so.t):'미정'}${FEAST[SUN]?`<small>${FEAST[SUN]}</small>`:so?'':'<small>정해지면 여기에 올라옵니다</small>'}${pre.map(x=>`<small>${kd(x.d)}: ${esc(x.t)}</small>`).join('')}</dd></dl>`;
 
 $('me').innerHTML='<option value="">선택하세요</option>'+Object.entries(PN).map(([k,v])=>`<optgroup label="${v}">`+Object.keys(PEOPLE).filter(i=>i[0]===k).map(i=>`<option>${PEOPLE[i]}</option>`).join('')+'</optgroup>').join('');$('me').value=me;
 const pc=i=>/\d/.test(i)?i[0]:'C';
@@ -176,8 +426,11 @@ const seat=n=>{const i=ID[n];return`<div class="seat" data-n="${n}" data-p="${pc
 $('stage').innerHTML=ROWS.map(r=>'<div class="row">'+r.split(' ').map(x=>x==='|'?'<div class="gap"></div>':seat(x)).join('')+'</div>').join('')+`<div class="row front">${seat(PEOPLE.P)}${seat(PEOPLE.C)}</div>`;
 const ids=k=>Object.keys(PEOPLE).filter(i=>pc(i)===k);
 $('parts').innerHTML=Object.entries(PN).map(([k,v])=>`<div class="part" data-p="${k}"><h3 class="p${k}">${v}<small>${ids(k).length}명</small></h3><div class="cards">${ids(k).map(i=>`<div class="card" data-n="${PEOPLE[i]}"><img src="img/${i}.jpg" alt=""><small>${i}</small><span>${PEOPLE[i]}</span></div>`).join('')}</div></div>`).join('');
+$('nums').innerHTML=Object.entries(PN).map(([k,v])=>`<div><h3 class="p${k}">${v}<small>${ids(k).length}명</small></h3><ol>${ids(k).map(i=>`<li data-n="${PEOPLE[i]}"><b class="p${k}">${i}</b>${PEOPLE[i]}</li>`).join('')}</ol></div>`).join('');
+$('lead3').innerHTML=`<span>지휘<b>${PEOPLE.C}</b></span><span>반주<b>${PEOPLE.P}</b></span>`;
 $('filt').innerHTML=[['','전체'],...Object.entries(PN)].map(([k,v])=>`<button data-p="${k}" aria-pressed="${!k}">${v}</button>`).join('');
-$('mnote').textContent=`대원 ${Object.keys(PEOPLE).length-2}명. 배치도는 지휘자가 바라보는 방향입니다.`;
+const seated=new Set(ROWS.join(' ').split(' ')),off=Object.entries(PEOPLE).filter(([i,n])=>/\d/.test(i)&&!seated.has(n)).map(x=>x[1]);
+$('mnote').textContent=`대원 ${Object.keys(PEOPLE).length-2}명. 배치도는 지휘자가 바라보는 방향입니다.`+(off.length?` 배치도에 자리가 없는 대원: ${off.join(', ')}`:'');
 
 const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',x===b)};
 $('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('view'),b);$('seatbox').hidden=b.dataset.v!=='seat';$('parts').hidden=b.dataset.v==='seat'};
@@ -186,12 +439,12 @@ $('yr').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=+b.data
 
 function months(){
  for(const b of $('yr').children)b.setAttribute('aria-pressed',+b.dataset.y===year);
- $('pnote').innerHTML=DRAFT.includes(year)?'<span class="draft">초안</span>2026년 순번을 이어서 짠 표입니다. 확정 전까지 바뀔 수 있습니다.':'매 주일 한 분씩, 여성·남성 대원이 번갈아 맡습니다.';
+ $('pnote').innerHTML=DRAFT.includes(year)?'<span class="draft">초안</span>2026년 순번을 이어서 짠 표입니다. 확정 전까지 바뀔 수 있습니다.':'매 주일 한 분씩, 여성·남성 대원이 대체로 번갈아 맡습니다.';
  $('months').innerHTML=Array.from({length:12},(_,m)=>`<div><h3>${m+1}월</h3><ul>`+duty.filter(x=>x.y===year&&+x.d.slice(5,7)===m+1).map(x=>`<li class="${x.d<today?'past':x.d===SUN?'next':''}${x.n===me?' mine':''}"><span>${+x.d.slice(8)}일</span><b>${x.n}</b><small>${x.d===SUN?'이번 주':FEAST[x.d]||''}</small></li>`).join('')+'</ul></div>').join('');
 }
 function paint(){
  for(const s of document.querySelectorAll('.seat')){s.classList.toggle('dim',!!part&&s.dataset.p!==part&&s.dataset.p!=='C');s.classList.toggle('mine',s.dataset.n===me)}
- for(const s of document.querySelectorAll('.card'))s.classList.toggle('mine',s.dataset.n===me);
+ for(const s of document.querySelectorAll('.card,.nums li'))s.classList.toggle('mine',s.dataset.n===me);
  for(const s of document.querySelectorAll('.part'))s.hidden=!!part&&s.dataset.p!==part;
 }
 function who(){
@@ -211,10 +464,18 @@ $('lb').onclick=e=>{if(e.target.id==='lb')$('lb').hidden=true};
 document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
 
 // 찬양곡
+const yr=d=>+d.slice(0,4)<=2022?'old':d.slice(0,4);let Y='all';
+const YRS=[...new Set(SONGS.filter(x=>x.d<today).map(x=>yr(x.d)))].sort().reverse().sort((a,b)=>a==='old'?1:b==='old'?-1:0);
+$('yrs').innerHTML=[['all','전체'],...YRS.map(y=>[y,y==='old'?'2022년 이전':y+'년'])].map(([v,l])=>`<button data-y="${v}" aria-pressed="${v==='all'}">${l}</button>`).join('');
+$('yrs').onclick=e=>{const b=e.target.closest('button');if(!b)return;Y=b.dataset.y;for(const x of $('yrs').children)x.setAttribute('aria-pressed',x===b);songs()};
+const UP=SONGS.filter(x=>x.d>=today).reverse();
+$('up').innerHTML=UP.map(x=>`<li><time datetime="${x.d}">${x.d.slice(0,4)}년 ${kd(x.d)}${D(x.d).getDay()?'':' 주일'}</time><b>${esc(x.t)}</b><small>앞으로 부를 곡</small></li>`).join('');$('up').hidden=!UP.length;
+const day=d=>d.replace(/-0?/g,'. ');
 function songs(){
- const q=$('q').value.replace(/\s/g,''),L=SONGS.filter(x=>x[1].replace(/\s/g,'').includes(q));
- $('snote').textContent=q?`${L.length}곡을 찾았습니다.`:`지금까지 올라온 ${SONGS.length}곡, 최근 순서입니다.`;
- $('list').innerHTML=L.map(([d,t,u])=>`<li><time datetime="${d}">${d.replace(/-0?/g,'. ')}</time><b>${t}</b><a href="${u||'https://www.youtube.com/results?search_query='+encodeURIComponent(t+' 성가대')}" target="_blank" rel="noopener" aria-label="${t} ${u?'영상':'유튜브 검색'}">${u?'영상 보기':'유튜브 검색'}</a></li>`).join('');
+ const q=$('q').value.replace(/\s/g,''),past=SONGS.filter(x=>x.d<today&&(Y==='all'||yr(x.d)===Y)),L=past.filter(x=>x.t.replace(/\s/g,'').includes(q));
+ const n=L.reduce((a,x)=>a+x.list.length,0);
+ $('snote').textContent=(q?`'${$('q').value.trim()}' 검색 결과 `:'')+`게시글 ${L.length}개, 곡 ${n}개. 최근 날짜가 위에 있습니다.`;
+ $('list').innerHTML=L.length?L.map(x=>`<li class="${x.kind?'cant':''}"><time datetime="${x.d}">${day(x.d)}</time><div>${x.kind?`<span class="kind">${x.kind}</span><br>`:''}${x.list.length>1||x.head?`${x.head?`<b>${esc(x.head)}</b>`:''}<ol class="sl">${x.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:`<b>${esc(x.list[0])}</b>`}</div>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.t)} 밴드 영상 보기 (새 창)">밴드 영상 보기</a>`:''}</li>`).join(''):'<li class="empty">찾는 곡이 없습니다.</li>';
 }
 $('q').oninput=songs;
 $('bl').innerHTML=BLESS.map(([p,u])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${p}</a>`:p+'<small>음원 준비 중</small>'}</li>`).join('');
